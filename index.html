@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Modern Nails Bar 1 - Quản lý Turn</title>
+  <meta name="description"
+    content="Hệ thống quản lý turn và điều phối công việc cho tiệm nails The Modern Nails Bar 1.">
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Background Watermark Logo -->
+  <div class="watermark-container">
+    <div class="watermark-signature">Modern</div>
+    <div class="watermark-sub">NAILS BAR</div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <button id="sidebarToggle" class="icon-btn" aria-label="Mở menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="brand-info">
+          <div class="brand-logo">
+            <span>M</span>
+          </div>
+          <h1>The Modern Nails Bar 1</h1>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="currentDate" class="header-date">2026/06/19</span>
+        <button id="themeToggle" class="icon-btn header-tool-btn" title="Chuyển chế độ sáng/tối">☼</button>
+        <button id="fullscreenToggle" class="icon-btn header-tool-btn" title="Toàn màn hình">⛶</button>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-logo mini"><span>M</span></div>
+          <h2>The Modern Nails Bar 1</h2>
+        </div>
+        <button id="sidebarClose" class="sidebar-close" aria-label="Đóng menu">✕</button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3>Chung</h3>
+          <a href="#" class="nav-link active" data-view="home">
+            <span class="nav-icon">🏠</span> Home
+          </a>
+          <a href="#" class="nav-link" data-view="manager">
+            <span class="nav-icon">📅</span> Manager
+          </a>
+        </div>
+        <div class="nav-section">
+          <h3>Nhà kho</h3>
+          <a href="#" class="nav-link" data-view="warehouse">
+            <span class="nav-icon">📦</span> Nhà kho
+          </a>
+          <a href="#" class="nav-link" data-view="requests">
+            <span class="nav-icon">📋</span> Phiếu yêu cầu
+          </a>
+        </div>
+        <div class="nav-section">
+          <h3>Quản lý</h3>
+          <a href="#" class="nav-link" data-view="employees">
+            <span class="nav-icon">👥</span> Nhân viên
+          </a>
+          <a href="#" class="nav-link" data-view="services">
+            <span class="nav-icon">✂️</span> Dịch vụ
+          </a>
+          <a href="#" class="nav-link" data-view="password">
+            <span class="nav-icon">🔒</span> Đổi mật khẩu
+          </a>
+          <a href="#" class="nav-link" data-modal="settings">
+            <span class="nav-icon">⚙️</span> Cài đặt
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Copyright © 2026 Nam Nguyễn </p>
+      </div>
+    </aside>
+
+    <!-- Sidebar Backdrop Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Main View Workspace -->
+    <main class="app-main">
+
+      <!-- 1. HOME VIEW (Active by default) -->
+      <section id="view-home" class="view active-view">
+        <div class="view-header-toolbar">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-category="nails">Nails</button>
+            <button class="filter-tab" data-category="mani-pedi">Manicure/Pedicure</button>
+          </div>
+          <div class="badge-actions">
+            <button class="badge-btn" id="btnNote">Note</button>
+            <button class="badge-btn" id="btnHistory">Lịch sử bận rộn</button>
+            <button class="badge-btn" id="btnAlertProducts">Sản phẩm cảnh báo <span id="alertBadgeCount"
+                class="alert-badge" style="display:none;">0</span></button>
+          </div>
+        </div>
+
+        <!-- Employee Table Container -->
+        <div class="table-responsive">
+          <table class="data-table" id="employeeTable">
+            <thead>
+              <tr>
+                <th style="width: 50px;">STT</th>
+                <th>Họ và tên</th>
+                <th style="width: 70px;">Thứ tự</th>
+                <th>Hành động</th>
+                <th style="width: 70px;">Supply</th>
+                <th style="width: 90px;">Tổng khách</th>
+                <th style="width: 80px;">Số Turn</th>
+                <th style="width: 85px;">Khách đổi</th>
+                <th style="width: 80px;">Turn cuối</th>
+                <th>Tình trạng</th>
+                <th>Công việc</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTableBody">
+              <!-- Dynamically loaded via script.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. MANAGER VIEW -->
+      <section id="view-manager" class="view">
+        <div class="view-header-toolbar">
+          <button id="btnCheckin" class="btn btn-danger">Checkin</button>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">STT</th>
+                <th>Ngày</th>
+                <th>Thời gian checkin</th>
+                <th>Thời gian checkout</th>
+              </tr>
+            </thead>
+            <tbody id="managerTableBody">
+              <!-- Manager log records dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. SERVICES VIEW -->
+      <section id="view-services" class="view">
+        <div class="view-header-toolbar flex-between">
+          <div class="services-categories scrollable-tabs" id="servicesCategoriesContainer">
+            <!-- Dynamically populated tags with a + button -->
+          </div>
+          <div class="action-buttons-group">
+            <button class="btn btn-dark" id="btnAddService">+ Thêm dịch vụ</button>
+            <button class="btn btn-danger" id="btnDeleteCategory">Xoá danh mục</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Yêu thích</th>
+                <th style="width: 60px;">STT</th>
+                <th>Tên dịch vụ</th>
+                <th>Thời gian</th>
+                <th>Giá thành</th>
+                <th style="width: 150px;">Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="servicesTableBody">
+              <!-- Services list dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. EMPLOYEES VIEW — Functional CRUD -->
+      <section id="view-employees" class="view">
+        <div class="view-header-toolbar flex-between">
+          <h2 class="view-title">👥 Quản lý Nhân Viên</h2>
+          <button class="btn btn-dark" id="btnAddEmployee">+ Thêm nhân viên</button>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="employeesMgmtTable">
+            <thead>
+              <tr>
+                <th style="width: 60px;">STT</th>
+                <th style="width: 80px;">ID</th>
+                <th>Họ và tên</th>
+                <th>Nhóm</th>
+                <th>Trạng thái</th>
+                <th style="width: 160px;">Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="employeesMgmtBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. WAREHOUSE VIEW — Functional Inventory -->
+      <section id="view-warehouse" class="view">
+        <div class="view-header-toolbar flex-between">
+          <h2 class="view-title">📦 Quản lý Nhà Kho</h2>
+          <button class="btn btn-dark" id="btnAddProduct">+ Thêm sản phẩm</button>
+        </div>
+        <!-- Summary stats -->
+        <div class="warehouse-stats-row" id="warehouseStatsRow">
+          <!-- Dynamically rendered -->
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="warehouseTable">
+            <thead>
+              <tr>
+                <th style="width: 60px;">STT</th>
+                <th>Tên sản phẩm</th>
+                <th>Đơn vị</th>
+                <th>Tồn kho</th>
+                <th>Ngưỡng cảnh báo</th>
+                <th>Trạng thái</th>
+                <th style="width: 160px;">Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="warehouseBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. REQUESTS VIEW -->
+      <section id="view-requests" class="view mock-view">
+        <div class="mock-card">
+          <h2>📋 Phiếu yêu cầu nhập kho / xuất kho</h2>
+          <p>Không có phiếu yêu cầu mới nào đang chờ xử lý.</p>
+        </div>
+      </section>
+
+      <!-- 7. PASSWORD VIEW -->
+      <section id="view-password" class="view mock-view">
+        <div class="mock-card compact-card">
+          <h2>🔒 Đổi Mật Khẩu</h2>
+          <form class="mock-form" id="changePasswordForm">
+            <div class="form-group">
+              <label>Mật khẩu cũ</label>
+              <input type="password" required placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label>Mật khẩu mới</label>
+              <input type="password" required placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label>Xác nhận mật khẩu</label>
+              <input type="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-dark">Cập nhật</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom copyright -->
+    <footer class="app-footer-bar">
+      <p>Copyright © 2026 Nam Nguyễn</p>
+    </footer>
+
+  </div>
+
+  <!-- ================= MODALS & DROPDOWNS ================= -->
+
+  <!-- A. CÀI ĐẶT MODAL (Dark Modal Overlay) — Enhanced with Turn Points Config -->
+  <div id="modalSettings" class="modal-overlay">
+    <div class="modal-card dark-card settings-card">
+      <div class="modal-header">
+        <h2>⚙️ Cài đặt hệ thống</h2>
+        <button class="modal-close" data-close-modal="settings">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <!-- Tab Navigation inside Settings -->
+        <div class="settings-tabs">
+          <button class="settings-tab active" data-tab="general">Chung</button>
+          <button class="settings-tab" data-tab="turnpoints">Điểm Turn</button>
+        </div>
+
+        <!-- TAB: General -->
+        <div id="settingsTabGeneral" class="settings-tab-content active">
+          <div class="form-group">
+            <label>Số tiền tối thiểu tính turn ($)</label>
+            <input type="number" id="settingMinAmount" value="30">
+            <p class="help-text">Dịch vụ có giá từ $ này trở lên mới được tính 1 turn đầy đủ.</p>
+          </div>
+          <div class="form-group">
+            <label>Số khách đổi → 1 turn</label>
+            <input type="number" id="settingSwapsCount" value="2">
+            <p class="help-text">Ví dụ: 2 = cứ 2 khách đổi sẽ cộng thêm 1 turn. Đặt 0 để tắt.</p>
+          </div>
+          <div class="form-group">
+            <label>Ngày áp dụng</label>
+            <div class="flex-row">
+              <select id="settingApplyStart">
+                <option value="Thứ Hai" selected>Thứ Hai</option>
+                <option value="Thứ Ba">Thứ Ba</option>
+                <option value="Thứ Tư">Thứ Tư</option>
+                <option value="Thứ Năm">Thứ Năm</option>
+                <option value="Thứ Sáu">Thứ Sáu</option>
+                <option value="Thứ Bảy">Thứ Bảy</option>
+                <option value="Chủ nhật">Chủ nhật</option>
+              </select>
+              <span class="arrow-separator">→</span>
+              <select id="settingApplyEnd">
+                <option value="Thứ Hai">Thứ Hai</option>
+                <option value="Thứ Ba">Thứ Ba</option>
+                <option value="Thứ Tư">Thứ Tư</option>
+                <option value="Thứ Năm">Thứ Năm</option>
+                <option value="Thứ Sáu">Thứ Sáu</option>
+                <option value="Thứ Bảy">Thứ Bảy</option>
+                <option value="Chủ nhật" selected>Chủ nhật</option>
+              </select>
+            </div>
+            <p class="help-text">Phạm vi ngày áp dụng tính turn.</p>
+          </div>
+          <div class="form-group">
+            <label>Danh mục áp dụng chuyển đổi khách đổi</label>
+            <div class="category-tags-panel" id="settingCategoriesTags">
+              <!-- Generated dynamically -->
+            </div>
+            <p class="help-text">Nhấn vào danh mục đang có để xoá. Chỉ những danh mục liệt kê ở trên mới quy đổi số
+              khách đổi thành turn.</p>
+          </div>
+        </div>
+
+        <!-- TAB: Turn Points -->
+        <div id="settingsTabTurnpoints" class="settings-tab-content">
+          <p class="settings-section-desc">Cấu hình số điểm Turn cộng cho thợ theo từng danh mục dịch vụ. Thợ có điểm
+            turn thấp hơn sẽ được ưu tiên nhận khách trước.</p>
+          <div class="turn-points-table-wrapper">
+            <table class="turn-points-table" id="turnPointsTable">
+              <thead>
+                <tr>
+                  <th>Danh mục dịch vụ</th>
+                  <th>Điểm Turn</th>
+                  <th style="width: 80px;">Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody id="turnPointsBody">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+          <p class="help-text" style="margin-top: 10px;">Ví dụ: Kid = 0.5 nghĩa là làm dịch vụ cho trẻ em chỉ tính 0.5
+            turn (nhẹ hơn). Combo = 1.5 nghĩa là tính 1.5 turn.</p>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" data-close-modal="settings">Hủy</button>
+        <button class="btn btn-success" id="btnSaveSettings">💾 Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. BẮT ĐẦU CÔNG VIỆC MODAL -->
+  <div id="modalStartWork" class="modal-overlay">
+    <div class="modal-card wide-card">
+      <div class="modal-header">
+        <h2>🚀 Bắt đầu công việc</h2>
+        <button class="modal-close" data-close-modal="startwork">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="start-work-info-grid">
+          <div class="info-left">
+            <p><strong>ID Nhân viên:</strong> <span id="swEmployeeId">026</span></p>
+            <p><strong>Họ và tên:</strong> <span id="swEmployeeName">ALICE</span></p>
+            <div class="form-group inline-group">
+              <label>Bắt đầu sau:</label>
+              <input type="number" id="swDelayMinutes" value="0">
+              <span>phút</span>
+            </div>
+            <div class="form-group checkbox-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="swClientRequired">
+                <span class="checkmark"></span>
+                Khách đòi (không tính vào hàng chờ)
+              </label>
+            </div>
+          </div>
+          <div class="info-right">
+            <p><strong>Số dịch vụ:</strong> <span id="swServicesCount" class="highlight-val">0</span></p>
+            <p><strong>Tổng số tiền:</strong> <span id="swTotalPrice" class="highlight-val">$0.0</span></p>
+            <p><strong>Tổng thời gian:</strong> <span id="swTotalDuration" class="highlight-val">0 Phút</span></p>
+            <p><strong>Turn Points sẽ nhận:</strong> <span id="swTurnPoints"
+                class="highlight-val turn-points-preview">0.0</span></p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Service Selector Tabs inside start work -->
+        <div class="services-selector-tabs" id="swCategoriesContainer">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Service cards grid -->
+        <div class="service-cards-grid" id="swServicesGrid">
+          <!-- Populated dynamically based on selected tab -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-dark btn-wide" id="btnConfirmStartWork">✅ Bắt đầu công việc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. HOÀN THÀNH CÔNG VIỆC MODAL (compact) -->
+  <div id="modalCompleteWork" class="modal-overlay">
+    <div class="modal-card compact-modal-card">
+      <div class="modal-header">
+        <h2>✅ Hoàn thành công việc</h2>
+        <button class="modal-close" data-close-modal="completework">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="complete-work-info">
+          <div class="cw-name-badge" id="cwNameBadge">ALICE</div>
+          <div class="cw-details">
+            <p><strong>Dịch vụ đang làm:</strong> <span id="cwServiceName">—</span></p>
+            <p><strong>Turn Points sẽ cộng:</strong> <span id="cwTurnPoints" class="highlight-val">+1.0</span></p>
+          </div>
+        </div>
+        <div class="cw-actions-grid">
+          <button class="cw-action-btn cw-btn-complete" id="btnConfirmComplete">
+            <span>✅</span> Hoàn thành &amp; Chờ khách
+          </button>
+          <button class="cw-action-btn cw-btn-add-service" id="btnAddMoreService">
+            <span>➕</span> Thêm dịch vụ phụ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D. NOTE MODAL -->
+  <div id="modalNote" class="modal-overlay">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <h2>📝 Ghi chú</h2>
+        <button class="modal-close" data-close-modal="note">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Nội dung ghi chú</label>
+          <textarea id="noteContent" class="note-textarea" placeholder="Nhập ghi chú cho ca làm việc hôm nay..."
+            rows="6"></textarea>
+        </div>
+        <div id="notesList" class="notes-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" data-close-modal="note">Đóng</button>
+        <button class="btn btn-dark" id="btnSaveNote">💾 Lưu ghi chú</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- E. LỊCH SỬ BẬN RỘN MODAL -->
+  <div id="modalHistory" class="modal-overlay">
+    <div class="modal-card wide-card">
+      <div class="modal-header">
+        <h2>📊 Lịch sử bận rộn hôm nay</h2>
+        <button class="modal-close" data-close-modal="history">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive" style="margin-bottom: 0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Thợ</th>
+                <th>Dịch vụ</th>
+                <th>Giá</th>
+                <th>Turn Points</th>
+                <th>Thời gian</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-dark" data-close-modal="history">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- F. EMPLOYEE MGMT MODAL (Add/Edit) -->
+  <div id="modalEmployee" class="modal-overlay">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h2 id="modalEmployeeTitle">➕ Thêm nhân viên</h2>
+        <button class="modal-close" data-close-modal="employee">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="empEditIndex" value="">
+        <div class="form-group">
+          <label>ID Nhân viên</label>
+          <input type="text" id="empId" placeholder="Ví dụ: 001">
+        </div>
+        <div class="form-group">
+          <label>Họ và tên (viết HOA)</label>
+          <input type="text" id="empName" placeholder="Ví dụ: ALICE">
+        </div>
+        <div class="form-group">
+          <label>Nhóm làm việc</label>
+          <select id="empGroup">
+            <option value="nails">Nails</option>
+            <option value="mani-pedi">Manicure/Pedicure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Trạng thái</label>
+          <select id="empStatus">
+            <option value="active">Đang hoạt động</option>
+            <option value="inactive">Tạm nghỉ</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" data-close-modal="employee">Hủy</button>
+        <button class="btn btn-dark" id="btnSaveEmployee">💾 Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- G. PRODUCT MGMT MODAL (Add/Edit Warehouse) -->
+  <div id="modalProduct" class="modal-overlay">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h2 id="modalProductTitle">➕ Thêm sản phẩm</h2>
+        <button class="modal-close" data-close-modal="product">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="productEditIndex" value="">
+        <div class="form-group">
+          <label>Tên sản phẩm</label>
+          <input type="text" id="productName" placeholder="Ví dụ: Sơn Gel OPI">
+        </div>
+        <div class="form-group">
+          <label>Đơn vị</label>
+          <input type="text" id="productUnit" placeholder="Ví dụ: chai, hộp, cái">
+        </div>
+        <div class="form-group">
+          <label>Số lượng tồn kho</label>
+          <input type="number" id="productQty" value="0" min="0">
+        </div>
+        <div class="form-group">
+          <label>Ngưỡng cảnh báo (tồn thấp hơn sẽ cảnh báo)</label>
+          <input type="number" id="productThreshold" value="5" min="0">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" data-close-modal="product">Hủy</button>
+        <button class="btn btn-dark" id="btnSaveProduct">💾 Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- G2. CHỈNH SỬA CA LÀM VIỆC MODAL -->
+  <div id="modalEditJob" class="modal-overlay">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2>✏️ Chỉnh sửa ca làm việc</h2>
+        <button class="modal-close" data-close-modal="editjob">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="ejWorkerId" value="">
+        <input type="hidden" id="ejJobIndex" value="">
+        
+        <div class="form-group">
+          <label>Tên dịch vụ</label>
+          <input type="text" id="ejJobName" readonly style="background-color: var(--table-header-bg); cursor: not-allowed;">
+        </div>
+        
+        <div class="form-group">
+          <label>Giá tiền ($)</label>
+          <input type="number" id="ejJobPrice" step="0.5" min="0">
+        </div>
+        
+        <div class="form-group">
+          <label>Số điểm Turn</label>
+          <input type="number" id="ejJobTurnPoints" step="0.1" min="0">
+        </div>
+      </div>
+      <div class="modal-footer" style="display: flex; justify-content: space-between;">
+        <button class="btn btn-danger" id="btnDeleteJob">🗑️ Xoá ca</button>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-dark" data-close-modal="editjob">Hủy</button>
+          <button class="btn btn-success" id="btnSaveJob">💾 Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- G3. CHỌN DỊCH VỤ PHỤ MODAL -->
+  <div id="modalSelectSubService" class="modal-overlay">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <h2>➕ Chọn dịch vụ phụ</h2>
+        <button class="modal-close" data-close-modal="selectsubservice">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="service-cards-grid" id="subServicesGrid" style="max-height: 400px;">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" data-close-modal="selectsubservice">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- H. FLOATING ACTION DROPDOWN FOR TABLE ROWS -->
+  <div id="actionDropdownMenu" class="floating-dropdown-menu">
+    <!-- Khối trên cùng: Chức năng trạng thái -->
+    <div class="dropdown-section-top">
+      <button class="dropdown-btn btn-black-solid" data-action="start">Bắt đầu</button>
+      <button class="dropdown-btn btn-red-solid" data-action="skip">Bỏ qua</button>
+      <button class="dropdown-btn btn-red-solid" data-action="busy">Bận rộn</button>
+      <button class="dropdown-btn btn-red-solid" data-action="swap">Đổi</button>
+    </div>
+    
+    <!-- Khối danh sách dịch vụ nhanh -->
+    <div class="dropdown-section-bottom">
+      <button class="dropdown-service-btn btn-black-solid" data-service="Regular Mani">Regular Mani</button>
+      <button class="dropdown-service-btn btn-black-solid" data-service="Gel Mani">Gel Mani</button>
+
+      <button class="dropdown-service-btn btn-black-solid btn-full-width" data-service="Gel Pedi Man">Gel Pedi Mani</button>
+
+      <button class="dropdown-service-btn btn-black-solid" data-service="Regular Pedi">Regular Pedi</button>
+      <button class="dropdown-service-btn btn-black-solid" data-service="Gel Pedi">Gel Pedi</button>
+
+      <button class="dropdown-service-btn btn-black-solid btn-full-width" data-service="Organic Spa Pedi">Organic Spa Pedi</button>
+
+      <button class="dropdown-service-btn btn-black-solid btn-full-width" data-service="Combo Regular Mani & Pedi">Combo Regular Mani &amp; Pedi</button>
+
+      <button class="dropdown-service-btn btn-black-solid btn-full-width" data-service="Combo Gel Mani & Pedi">Combo Gel Mani &amp; Pedi</button>
+
+      <button class="dropdown-service-btn btn-black-solid btn-full-width" data-service="Cnd Gel Fset">Cmd Gel Fset</button>
+
+      <button class="dropdown-service-btn btn-black-solid" data-service="Cnd Gel Fill">Cmd Gel Fill</button>
+      <button class="dropdown-service-btn btn-black-solid" data-service="Dip Powder">Dip Powder</button>
+    </div>
+  </div>
+
+  <!-- Click outside interceptor for dropdown menu -->
+  <div id="dropdownBackdrop" class="dropdown-backdrop"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
